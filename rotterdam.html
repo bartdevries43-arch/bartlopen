@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#120f16" />
+    <meta name="description" content="Road to Rotterdam: elke week dichter bij de marathon van 11 april 2027. Live aftellen, het schema en de mijlpalen op weg naar samen onder de 3:30." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Road to Rotterdam · bartlopen" />
+    <meta property="og:description" content="Live aftellen naar de marathon van Rotterdam. 21 weken, vier fases, één doel: samen onder de 3:30." />
+    <meta property="og:url" content="https://bartdevries43-arch.github.io/bartlopen/rotterdam.html" />
+    <meta property="og:image" content="https://bartdevries43-arch.github.io/bartlopen/assets/bartlopen-runcoach.png?v=2" />
+    <meta property="og:image:alt" content="bartlopen Run Coach · Coach Bart" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="canonical" href="https://bartdevries43-arch.github.io/bartlopen/rotterdam.html" />
+    <title>Road to Rotterdam · bartlopen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      :root { --f1: #8bd9b5; --f2: #ffe8cf; --f3: #ff963f; --f4: #ff2e83; --track: #c8502d; }
+      .rr-a { font-family: "Anton", Impact, "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .005em; line-height: .95; }
+      .rr-hero { padding: 40px 0 64px; }
+      .rr-hero h1 { font-size: clamp(64px, 12vw, 150px); margin: 0 0 22px; }
+      .rr-hero h1 em { font-style: normal; color: var(--orange); }
+      .rr-clock { position: relative; overflow: hidden; border-radius: 30px; background: var(--track); padding: clamp(24px, 4vw, 44px); color: #fff; box-shadow: 0 40px 90px rgba(0, 0, 0, .35); }
+      .rr-clock svg.lanes { position: absolute; right: -40px; top: -20px; width: 420px; height: auto; opacity: .22; pointer-events: none; }
+      .rr-clock .lbl { position: relative; font-family: "Manrope", sans-serif; font-weight: 800; letter-spacing: .18em; font-size: 13px; text-transform: uppercase; color: #ffe8cf; margin: 0 0 18px; }
+      .rr-units { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+      .rr-unit { background: rgba(22, 13, 16, .28); border-radius: 20px; padding: 16px 10px 14px; text-align: center; }
+      .rr-unit b { display: block; font-family: "Anton", Impact, sans-serif; font-weight: 400; font-size: clamp(44px, 9vw, 104px); line-height: 1; font-variant-numeric: tabular-nums; }
+      .rr-unit span { display: block; margin-top: 6px; font-weight: 700; font-size: 14px; color: #ffe8cf; }
+      .rr-clock .when { position: relative; margin: 20px 0 0; font-weight: 600; font-size: 16px; color: #fff3e8; }
+      .rr-now { margin-top: 22px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; align-items: center; border-radius: 24px; padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); }
+      .rr-now strong { font-family: "Manrope", sans-serif; font-size: 19px; }
+      .rr-now small { color: var(--muted); font-weight: 600; font-size: 15px; }
+      .rr-now .pct { font-family: "Anton", Impact, sans-serif; font-size: 40px; color: var(--orange); grid-row: span 2; }
+      .rr-bar { grid-column: 1 / -1; height: 10px; border-radius: 99px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+      .rr-bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--f1), var(--f3), var(--f4)); }
+      .rr-sec { padding: 72px 0; border-top: 1px solid var(--line); }
+      .rr-sec h2 { font-size: clamp(34px, 5vw, 52px); margin: 0 0 14px; }
+      .rr-sec > .reveal > p.lead { color: #d6cbd4; font-size: 18px; max-width: 680px; margin: 0 0 28px; }
+      .rr-chart { border-radius: 28px; padding: 26px 22px 18px; background: var(--surface); border: 1px solid var(--line); }
+      .rr-bars { display: grid; grid-template-columns: repeat(21, minmax(0, 1fr)); gap: 5px; align-items: end; height: 240px; }
+      .rr-col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 6px; }
+      .rr-col em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .rr-col i { display: block; width: 100%; border-radius: 6px 6px 3px 3px; opacity: .35; }
+      .rr-col.done i { opacity: 1; }
+      .rr-col.now i { opacity: 1; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); }
+      .rr-col.now em, .rr-col.race em { color: var(--text); }
+      .rr-col.race i { opacity: 1; background: var(--text) !important; }
+      .rr-axis { display: grid; grid-template-columns: repeat(21, minmax(0, 1fr)); gap: 5px; margin-top: 8px; text-align: center; font-size: 11px; color: var(--muted); font-weight: 600; }
+      .rr-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; font-size: 14px; color: #d6cbd4; font-weight: 600; }
+      .rr-legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 8px; vertical-align: -1px; background: var(--c); }
+      .rr-miles { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+      .rr-miles li { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 16px; align-items: center; border-radius: 22px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); }
+      .rr-miles .ic { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; font-size: 26px; background: var(--surface-soft); }
+      .rr-miles strong { display: block; font-family: "Manrope", sans-serif; font-size: 19px; }
+      .rr-miles small { color: var(--muted); font-size: 15px; font-weight: 600; }
+      .rr-miles .tag { font-size: 13px; font-weight: 800; padding: 7px 12px; border-radius: 99px; white-space: nowrap; background: rgba(255, 255, 255, .06); color: var(--muted); }
+      .rr-miles li.ok .tag { background: rgba(139, 217, 181, .15); color: var(--green); }
+      .rr-miles li.next { border-color: rgba(255, 150, 63, .6); background: linear-gradient(160deg, rgba(255, 150, 63, .14), var(--surface)); }
+      .rr-miles li.next .tag { background: var(--orange); color: #160d10; }
+      .rr-goal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+      .rr-goal div { border-radius: 24px; padding: 24px; background: var(--surface); border: 1px solid var(--line); }
+      .rr-goal small { display: block; color: var(--muted); font-weight: 700; font-size: 14px; margin-bottom: 10px; }
+      .rr-goal strong { font-size: clamp(40px, 5vw, 64px); }
+      .rr-goal div.hl { background: var(--orange); border-color: var(--orange); }
+      .rr-goal div.hl small, .rr-goal div.hl strong { color: #160d10; }
+      .rr-goal-note { margin: 22px 0 0; color: #d6cbd4; font-size: 18px; max-width: 680px; }
+      .rr-goal-note a { color: var(--orange); font-weight: 700; }
+      .rr-eps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+      .rr-eps li { border-radius: 22px; padding: 22px; background: var(--surface); border: 1px solid var(--line); }
+      .rr-eps li.now { border-color: rgba(255, 150, 63, .6); background: linear-gradient(160deg, rgba(255, 150, 63, .14), var(--surface)); }
+      .rr-eps b { display: block; color: var(--orange); font-size: 14px; margin-bottom: 8px; }
+      .rr-eps strong { display: block; font-family: "Manrope", sans-serif; font-size: 20px; margin-bottom: 6px; }
+      .rr-eps span { color: var(--muted); font-size: 15px; }
+      .rr-follow { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+      .rr-lane { border-radius: 30px; padding: clamp(30px, 5vw, 56px); background: linear-gradient(120deg, rgba(255, 150, 63, .16), rgba(255, 46, 131, .1)); border: 1px solid rgba(255, 150, 63, .3); }
+      .rr-lane h2 { font-size: clamp(52px, 8vw, 96px); margin: 0 0 16px; }
+      .rr-lane p { color: #e4d9e2; font-size: 19px; max-width: 640px; }
+      .rr-done { display: none; }
+      body.finished .rr-done { display: block; }
+      body.finished .rr-units { display: none; }
+      .rr-done p { position: relative; font-family: "Anton", Impact, sans-serif; font-size: clamp(48px, 9vw, 100px); text-transform: uppercase; margin: 0; line-height: 1; }
+      @media (max-width: 860px) {
+        .rr-goal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .rr-eps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 600px) {
+        .rr-units { gap: 8px; }
+        .rr-unit { padding: 12px 4px 10px; border-radius: 16px; }
+        .rr-unit span { font-size: 12px; }
+        .rr-bars, .rr-axis { gap: 3px; }
+        .rr-bars { height: 200px; }
+        .rr-col em { font-size: 10px; visibility: hidden; }
+        .rr-col.now em, .rr-col.race em, .rr-col.peak em { visibility: visible; }
+        .rr-axis span:not(.show) { visibility: hidden; }
+        .rr-chart { padding: 22px 14px 16px; }
+        .rr-miles li { grid-template-columns: 44px minmax(0, 1fr); gap: 14px; }
+        .rr-miles .ic { width: 44px; height: 44px; font-size: 22px; border-radius: 14px; }
+        .rr-miles .tag { grid-column: 2; justify-self: start; }
+        .rr-eps { grid-template-columns: 1fr; }
+        .rr-now .pct { font-size: 32px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="magma-glow magma-glow--one" aria-hidden="true"></div>
+    <div class="magma-glow magma-glow--two" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="coaching.html" aria-label="bartlopen Run Coach, naar de startpagina">
+        <img src="assets/bartlopen-runcoach.png?v=2" alt="" />
+        <span><strong>bartlopen</strong><small>RUN COACH</small></span>
+      </a>
+      <a class="header-cta" href="coaching.html#kennismaken">Jouw schema</a>
+    </header>
+
+    <main id="top" class="section-shell">
+      <section class="rr-hero">
+        <div class="reveal">
+          <p class="eyebrow"><span></span> Marathon Rotterdam 2027</p>
+          <h1 class="rr-a">Road to <em>Rotterdam</em></h1>
+          <p class="hero-intro">
+            Vorig jaar liep ik hier 3:18. Dit jaar loop ik met twee vrienden, en ben ik hun haas naar onder de 3:30.
+            Hier volg je elke week van de weg ernaartoe.
+          </p>
+        </div>
+
+        <div class="rr-clock reveal" role="timer" aria-live="off">
+          <svg class="lanes" viewBox="0 0 400 420" aria-hidden="true">
+            <g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round">
+              <path d="M-30 420 C 10 260, 210 200, 330 0" /><path d="M 70 420 C 105 270, 255 210, 355 0" />
+              <path d="M170 420 C 198 280, 295 220, 380 0" /><path d="M270 420 C 290 290, 335 230, 405 0" />
+              <path d="M370 420 C 380 300, 380 240, 430 0" />
+            </g>
+          </svg>
+          <p class="lbl">Nog te gaan tot de start</p>
+          <div class="rr-units">
+            <div class="rr-unit"><b id="cd-d">–</b><span id="cd-dl">dagen</span></div>
+            <div class="rr-unit"><b id="cd-h">–</b><span>uur</span></div>
+            <div class="rr-unit"><b id="cd-m">–</b><span>min</span></div>
+            <div class="rr-unit"><b id="cd-s">–</b><span>sec</span></div>
+          </div>
+          <div class="rr-done"><p>Gefinisht!</p></div>
+          <p class="when">Zondag 11 april 2027 · start 10:00 · Marathon Rotterdam</p>
+        </div>
+
+        <div class="rr-now reveal" id="rr-now">
+          <strong id="now-title">Het schema loopt</strong>
+          <span class="pct" id="now-pct">0%</span>
+          <small id="now-sub">21 weken, vier fases</small>
+          <div class="rr-bar"><i id="now-bar"></i></div>
+        </div>
+      </section>
+
+      <section class="rr-sec">
+        <div class="reveal">
+          <p class="eyebrow"><span></span> Het schema</p>
+          <h2>21 weken, vier fases.</h2>
+          <p class="lead">De langste loop van elke week. Rustweken zijn bewust korter: daar word je sterker van.</p>
+          <div class="rr-chart">
+            <div class="rr-bars" id="rr-bars" role="img" aria-label="Langste loop per week, van 12 km in week 1 tot 42,2 km op de marathon"></div>
+            <div class="rr-axis" id="rr-axis" aria-hidden="true"></div>
+            <div class="rr-legend">
+              <span style="--c: var(--f1)">Fase 1 · Basis</span>
+              <span style="--c: var(--f2)">Fase 2 · Sneller en sterker</span>
+              <span style="--c: var(--f3)">Fase 3 · Marathonspecifiek</span>
+              <span style="--c: var(--f4)">Fase 4 · Scherp naar Rotterdam</span>
+              <span style="--c: var(--text)">De marathon</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="rr-sec">
+        <div class="reveal">
+          <p class="eyebrow"><span></span> Mijlpalen</p>
+          <h2>Wat er nog komt.</h2>
+          <ul class="rr-miles" id="rr-miles"></ul>
+        </div>
+      </section>
+
+      <section class="rr-sec">
+        <div class="reveal">
+          <p class="eyebrow"><span></span> Het doel</p>
+          <h2>Samen onder de 3:30.</h2>
+          <div class="rr-goal">
+            <div><small>Kilometers</small><strong class="rr-a">42,2</strong></div>
+            <div class="hl"><small>Doeltijd</small><strong class="rr-a">3:30</strong></div>
+            <div><small>Tempo per km</small><strong class="rr-a">4:58</strong></div>
+            <div><small>Vorig jaar</small><strong class="rr-a">3:18:09</strong></div>
+          </div>
+          <p class="rr-goal-note">
+            Twaalf minuten langzamer dan vorig jaar, expres. Mijn eigen tijd kan wachten.
+            <a href="fmly.html">Lees het verhaal achter de 12 minuten →</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="rr-sec">
+        <div class="reveal">
+          <p class="eyebrow"><span></span> De serie</p>
+          <h2>Volg het in vier delen.</h2>
+          <ol class="rr-eps" id="rr-eps">
+            <li data-from="2027-01-01"><b>Deel 1 · januari</b><strong>De start</strong><span>Twaalf minuten inleveren. Het plan.</span></li>
+            <li data-from="2027-02-01"><b>Deel 2 · februari</b><strong>Het zware blok</strong><span>De kilometers die niemand ziet.</span></li>
+            <li data-from="2027-03-01"><b>Deel 3 · maart</b><strong>De laatste lange loop</strong><span>Daarna rustig afbouwen.</span></li>
+            <li data-from="2027-04-11"><b>Deel 4 · 11 april</b><strong>De finish</strong><span>Samen onder de 3:30?</span></li>
+          </ol>
+          <div class="rr-follow">
+            <a class="button button--ghost" href="https://www.tiktok.com/@bartlopen" target="_blank" rel="noopener">TikTok @bartlopen ↗</a>
+            <a class="button button--ghost" href="https://www.instagram.com/bartlopen_/" target="_blank" rel="noopener">Instagram @bartlopen_ ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="rr-sec">
+        <div class="rr-lane reveal">
+          <p class="eyebrow"><span></span> Jouw race</p>
+          <h2 class="rr-a">Wat is jouw<br />finishlijn?</h2>
+          <p>
+            Een eerste 5 kilometer, een halve marathon of ook Rotterdam? Ik maak jouw schema in een eigen coach-app,
+            afgestemd op jouw doel en jouw leven. Zet ’m op, strijder.
+          </p>
+          <div class="hero-actions">
+            <a class="button button--primary" href="coaching.html#kennismaken">Gratis kennismaken <span>→</span></a>
+            <a class="button button--ghost" href="start/">Download het gratis e-book</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-brand">
+        <img src="assets/bartlopen-runcoach.png?v=2" alt="bartlopen Run Coach" />
+        <p>Persoonlijke hardloopapps en coaching die passen bij jouw leven.</p>
+      </div>
+      <nav aria-label="Links">
+        <a href="https://www.tiktok.com/@bartlopen" target="_blank" rel="noopener">TikTok ↗</a>
+        <a href="fmly.html">12 minuten ↗</a>
+        <a href="coaching.html">Coaching ↗</a>
+        <a href="start/">Gratis e-book ↗</a>
+      </nav>
+      <p class="footer-small">© 2026 bartlopen Run Coach</p>
+    </footer>
+
+    <script>
+      {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+        /* Schema uit de Rotterdam-app: langste loop per week */
+        const START = new Date(2026, 10, 16);
+        const RACE = new Date(2027, 3, 11, 10, 0, 0);
+        const WEEKS = [
+          [1, "16–22 nov", 1, 12, "rust"], [2, "23–29 nov", 1, 14], [3, "30 nov–6 dec", 1, 16], [4, "7–13 dec", 1, 13, "rust"],
+          [5, "14–20 dec", 2, 18], [6, "21–27 dec", 2, 20], [7, "28 dec–3 jan", 2, 15, "rust"], [8, "4–10 jan", 2, 22],
+          [9, "11–17 jan", 2, 24], [10, "18–24 jan", 2, 13, "rust"], [11, "25–31 jan", 3, 26], [12, "1–7 feb", 3, 28],
+          [13, "8–14 feb", 3, 30], [14, "15–21 feb", 3, 20, "rust"], [15, "22–28 feb", 3, 33], [16, "1–7 mrt", 3, 20],
+          [17, "8–14 mrt", 3, 21.1], [18, "15–21 mrt", 3, 32], [19, "22–28 mrt", 4, 22], [20, "29 mrt–4 apr", 4, 14],
+          [21, "5–11 apr", 4, 42.2, "race"],
+        ];
+        const FASE = { 1: "Fase 1 · Terugkomen en basis", 2: "Fase 2 · Sneller en sterker", 3: "Fase 3 · Marathonspecifiek", 4: "Fase 4 · Scherp naar Rotterdam" };
+        const KLEUR = { 1: "var(--f1)", 2: "var(--f2)", 3: "var(--f3)", 4: "var(--f4)" };
+        const MILES = [
+          { d: new Date(2026, 10, 16), ic: "👟", t: "Start van het schema", s: "Maandag 16 november 2026" },
+          { d: new Date(2027, 1, 14), ic: "💪", t: "Eerste 30 kilometer", s: "Zondag 14 februari" },
+          { d: new Date(2027, 2, 14), ic: "🎯", t: "CPC Den Haag · halve marathon", s: "Zondag 14 maart · onder de 1:40" },
+          { d: new Date(2027, 2, 21), ic: "🔥", t: "De generale repetitie", s: "Zondag 21 maart · 32 km, de laatste 12 op 4:58" },
+          { d: new Date(2027, 3, 11), ic: "🏁", t: "Marathon Rotterdam", s: "Zondag 11 april · samen onder de 3:30" },
+        ];
+
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const dagen = (a, b) => Math.round((b - a) / 86400000);
+        const nl = (v) => String(v).replace(".", ",");
+
+        /* Huidige week */
+        const wk = Math.floor(dagen(START, today) / 7) + 1;
+        const cur = Math.min(Math.max(wk, 0), 22);
+        const title = document.getElementById("now-title"), sub = document.getElementById("now-sub");
+        const pct = Math.max(0, Math.min(100, Math.round((dagen(START, today) / dagen(START, new Date(2027, 3, 11))) * 100)));
+        document.getElementById("now-pct").textContent = pct + "%";
+        document.getElementById("now-bar").style.width = pct + "%";
+        if (wk < 1) { title.textContent = "Het schema start op 16 november"; }
+        else if (wk <= 21) {
+          const w = WEEKS[wk - 1];
+          title.textContent = `Week ${wk} van 21`;
+          sub.textContent = `${w[1]} · ${FASE[w[2]].split(" · ")[1]} · langste loop ${nl(w[3])} km` + (w[4] === "rust" ? " · rustweek" : "");
+        } else { title.textContent = "Alle 21 weken gelopen"; sub.textContent = "Van de eerste training tot de finish"; }
+
+        /* Grafiek */
+        const max = 42.2, bars = document.getElementById("rr-bars"), axis = document.getElementById("rr-axis");
+        const piek = Math.max(...WEEKS.filter((w) => w[4] !== "race").map((w) => w[3]));
+        WEEKS.forEach(([n, , f, km, flag]) => {
+          const c = document.createElement("div");
+          c.className = "rr-col" + (n < wk ? " done" : "") + (n === wk ? " now" : "") + (flag === "race" ? " race" : "") + (km === piek ? " peak" : "");
+          c.title = `Week ${n}: ${nl(km)} km`;
+          c.innerHTML = `<em>${Math.round(km)}</em><i style="height:${(km / max) * 100}%;background:${KLEUR[f]}"></i>`;
+          bars.appendChild(c);
+          const a = document.createElement("span");
+          a.textContent = n;
+          if (n === 1 || n === 21 || n === wk || (n % 5 === 0 && n !== 20)) a.className = "show";
+          axis.appendChild(a);
+        });
+
+        /* Mijlpalen */
+        const ul = document.getElementById("rr-miles");
+        let volgende = false;
+        MILES.forEach((m) => {
+          const li = document.createElement("li");
+          const diff = dagen(today, m.d);
+          let tag;
+          if (diff < 0) { li.className = "ok"; tag = "✓ Gehaald"; }
+          else if (diff === 0) { li.className = "next"; tag = "Vandaag!"; volgende = true; }
+          else if (!volgende) { li.className = "next"; tag = diff === 1 ? "Morgen" : `Over ${diff} dagen`; volgende = true; }
+          else { tag = `Over ${diff} dagen`; }
+          li.innerHTML = `<span class="ic" aria-hidden="true">${m.ic}</span><div><strong>${m.t}</strong><small>${m.s}</small></div><span class="tag">${tag}</span>`;
+          ul.appendChild(li);
+        });
+
+        /* Serie: huidige deel markeren */
+        const eps = [...document.querySelectorAll("#rr-eps li")];
+        let actief = null;
+        eps.forEach((li) => { const [y, mo, d] = li.dataset.from.split("-").map(Number); if (today >= new Date(y, mo - 1, d)) actief = li; });
+        (actief || eps[0]).classList.add("now");
+
+        /* Live aftellen */
+        const el = (id) => document.getElementById(id);
+        const pad = (v) => String(v).padStart(2, "0");
+        const tik = () => {
+          const ms = RACE - new Date();
+          if (ms <= 0) { document.body.classList.add("finished"); document.querySelector(".rr-clock .lbl").textContent = "Marathon Rotterdam 2027"; return false; }
+          const s = Math.floor(ms / 1000);
+          const d = Math.floor(s / 86400);
+          el("cd-d").textContent = d;
+          el("cd-dl").textContent = d === 1 ? "dag" : "dagen";
+          el("cd-h").textContent = pad(Math.floor((s % 86400) / 3600));
+          el("cd-m").textContent = pad(Math.floor((s % 3600) / 60));
+          el("cd-s").textContent = pad(s % 60);
+          return true;
+        };
+        if (tik()) { const t = setInterval(() => { if (!tik()) clearInterval(t); }, 1000); }
+      }
+    </script>
+  </body>
+</html>
